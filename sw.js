@@ -43,6 +43,6 @@ self.addEventListener('fetch', (event) => {
                 caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => undefined);
                 return response;
             })
-            .catch(() => caches.match(request).then((hit) => hit || caches.match('/index.html')))
+            .catch(() => caches.match(request).then((hit) => hit || caches.match('./index.html')))
     );
 });
