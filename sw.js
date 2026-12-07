@@ -1,5 +1,5 @@
 /* أمنة — offline shell */
-const CACHE = 'amanah-v2';
+const CACHE = 'amanah-v3';
 const SHELL = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
@@ -36,8 +36,9 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
+    const isPage = request.mode === 'navigate';
     event.respondWith(
-        fetch(request)
+        fetch(isPage ? new Request(request, { cache: 'no-store' }) : request)
             .then((response) => {
                 const copy = response.clone();
                 caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => undefined);
