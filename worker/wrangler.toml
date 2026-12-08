@@ -1,0 +1,19 @@
+name = "amnah-push"
+main = "index.js"
+compatibility_date = "2024-11-01"
+
+[[kv_namespaces]]
+binding = "SUBS"
+id = "f88fa065bb1d44e19f557d679a9795a3"
+
+[vars]
+VAPID_PUBLIC_KEY = "BPPbnYXevoQZP0ptwCP765P4guApF8Bibo_bgl-XlMrjexfy02cafS3w0BNo6JdrVZ7qttIbFDVhBsW5EBDRH5I"
+VAPID_SUBJECT = "mailto:amna@amna-quran.pages.dev"
+
+[[durable_objects.bindings]]
+name = "ALARM"
+class_name = "Scheduler"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Scheduler"]
