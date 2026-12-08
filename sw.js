@@ -1,5 +1,5 @@
 /* أمنة — offline shell */
-const CACHE = 'amanah-v27';
+const CACHE = 'amanah-v28';
 const SHELL = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
