@@ -1,5 +1,5 @@
 /* أمنة — offline shell */
-const CACHE = 'amanah-v37';
+const CACHE = 'amanah-v38';
 const SHELL = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
@@ -67,5 +67,54 @@ self.addEventListener('fetch', (event) => {
                 return response;
             })
             .catch(() => caches.match(request).then((hit) => hit || caches.match('./index.html')))
+    );
+});
+
+/* ============================================================
+   تنبيه الأذان والموبايل مقفول
+   الإشعار بييجي من عامل أمنة، وهنا بنعرضه وبنفتح صفحة المواقيت لما يتدوس عليه.
+   ============================================================ */
+
+self.addEventListener('push', (event) => {
+    let data = {};
+    try {
+        data = event.data ? event.data.json() : {};
+    } catch (error) {
+        data = {};
+    }
+    const title = (data && data.title) || 'أمنة';
+    const options = {
+        body: (data && data.body) || '',
+        icon: './icons/icon-192.png',
+        badge: './icons/icon-192.png',
+        tag: (data && data.tag) || 'amanah-prayer',
+        renotify: true,
+        lang: 'ar',
+        dir: 'rtl',
+        vibrate: [90, 60, 90],
+        data: { url: (data && data.url) || './#/prayer' },
+    };
+    event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener('notificationclick', (event) => {
+    event.notification.close();
+    const url = (event.notification.data && event.notification.data.url) || './#/prayer';
+    event.waitUntil(
+        self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+            for (const client of list) {
+                if ('focus' in client) {
+                    if (client.navigate) {
+                        try {
+                            client.navigate(url);
+                        } catch (error) {
+                            /* لو مش عارفين نوجّهه، بنركّز عليه بس */
+                        }
+                    }
+                    return client.focus();
+                }
+            }
+            return self.clients.openWindow(url);
+        })
     );
 });
