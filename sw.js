@@ -1,5 +1,5 @@
 /* أمنة — offline shell */
-const CACHE = 'amanah-v12';
+const CACHE = 'amanah-v14';
 const SHELL = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
@@ -25,6 +25,23 @@ self.addEventListener('fetch', (event) => {
     const url = new URL(request.url);
     const sameOrigin = url.origin === self.location.origin;
     if (!sameOrigin) return;
+
+    const isData = url.pathname.startsWith('/api/tafsir') || url.pathname.startsWith('/api/hadith');
+    if (isData) {
+        event.respondWith(
+            caches.match(request).then((hit) => {
+                if (hit) return hit;
+                return fetch(request).then((response) => {
+                    if (response.ok) {
+                        const copy = response.clone();
+                        caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => undefined);
+                    }
+                    return response;
+                });
+            })
+        );
+        return;
+    }
 
     const isAudio = /\.mp3$/i.test(url.pathname);
     if (isAudio) {
