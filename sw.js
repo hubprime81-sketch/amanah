@@ -1,6 +1,24 @@
 /* أمنة — offline shell */
-const CACHE = 'amanah-v41';
-const SHELL = ['./', './index.html', './manifest.webmanifest'];
+const CACHE = 'amanah-v42';
+/* أصوات الأزرار: بنخزنها مع القشرة عشان تشتغل أوفلاين */
+const SOUNDS = [
+    './sounds/welcome.mp3',
+    './sounds/ic_quran.mp3',
+    './sounds/ic_adhkar.mp3',
+    './sounds/ic_istighfar.mp3',
+    './sounds/ic_subha.mp3',
+    './sounds/ic_tafsir.mp3',
+    './sounds/ic_hadith.mp3',
+    './sounds/ic_ruqyah.mp3',
+    './sounds/ic_sharawi.mp3',
+    './sounds/ic_tajweed.mp3',
+    './sounds/ic_amer.mp3',
+    './sounds/ic_salat_nabi.mp3',
+    './sounds/tab_home.mp3',
+    './sounds/tab_times.mp3',
+    './sounds/tab_video.mp3',
+];
+const SHELL = ['./', './index.html', './manifest.webmanifest', ...SOUNDS];
 
 self.addEventListener('install', (event) => {
     /* مش بناخد مكان النسخة القديمة لوحدنا: المستخدم بيدوس «تحديث» */
