@@ -1,9 +1,10 @@
 /* أمنة — offline shell */
-const CACHE = 'amanah-v8';
+const CACHE = 'amanah-v9';
 const SHELL = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
-    self.skipWaiting();
+    /* مش بناخد مكان النسخة القديمة لوحدنا: المستخدم بيدوس «تحديث» */
+
     event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL).catch(() => undefined)));
 });
 
@@ -12,6 +13,10 @@ self.addEventListener('activate', (event) => {
         caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
     );
     self.clients.claim();
+});
+
+self.addEventListener('message', (event) => {
+    if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('fetch', (event) => {
