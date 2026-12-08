@@ -1,8 +1,8 @@
 // بيجيب كتب الحديث مرة واحدة ويخزّنها على حرف Cloudflare.
 const BOOKS = {
-    bukhari: 'ara-bukhari.min.json',
-    muslim: 'ara-muslim.min.json',
-    qudsi: 'ara-qudsi.min.json',
+    bukhari: 'https://cdn.jsdelivr.net/gh/AhmedBaset/hadith-json@main/db/by_book/the_9_books/bukhari.json',
+    muslim: 'https://cdn.jsdelivr.net/gh/AhmedBaset/hadith-json@main/db/by_book/the_9_books/muslim.json',
+    qudsi: 'https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-qudsi.min.json',
 };
 
 const CORS = { 'access-control-allow-origin': '*' };
@@ -24,7 +24,7 @@ export async function onRequestGet({ request }) {
 
     let response;
     try {
-        response = await fetch(`https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/${file}`, {
+        response = await fetch(file, {
             cf: { cacheEverything: true, cacheTtl: 2592000 },
         });
     } catch {
