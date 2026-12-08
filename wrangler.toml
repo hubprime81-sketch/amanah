@@ -1,0 +1,6 @@
+name = "amna-quran"
+pages_build_output_dir = "."
+compatibility_date = "2024-11-01"
+
+[ai]
+binding = "AI"
