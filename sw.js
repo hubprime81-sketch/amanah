@@ -1,5 +1,5 @@
 /* أمنة — offline shell */
-const CACHE = 'amanah-v48';
+const CACHE = 'amanah-v49';
 /* أصوات الأزرار: بنخزنها مع القشرة عشان تشتغل أوفلاين */
 const SOUNDS = [
     './sounds/welcome.mp3',
@@ -14,6 +14,7 @@ const SOUNDS = [
     './sounds/ic_tajweed.mp3',
     './sounds/ic_amer.mp3',
     './sounds/ic_salat_nabi.mp3',
+    './sounds/ic_radio.mp3',
     './sounds/tab_home.mp3',
     './sounds/tab_times.mp3',
     './sounds/tab_video.mp3',
